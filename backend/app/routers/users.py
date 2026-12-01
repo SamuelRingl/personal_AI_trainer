@@ -1,6 +1,7 @@
 from fastapi import APIRouter, status
 
 from app.deps import CurrentUser, SessionDep
+from app.routers.training import planning_lock
 from app.models import ProfileCreate, ProfileRead, ProfileUpdate, UserProfile
 
 router = APIRouter(tags=["users"])
@@ -21,9 +22,13 @@ def read_profile(user: CurrentUser) -> UserProfile:
 
 
 @router.put("/me/profile", response_model=ProfileRead)
-def update_profile(data: ProfileUpdate, user: CurrentUser, session: SessionDep) -> UserProfile:
-    user.sqlmodel_update(data.model_dump(exclude_unset=True))
-    session.add(user)
-    session.commit()
-    session.refresh(user)
-    return user
+async def update_profile(
+    data: ProfileUpdate, user: CurrentUser, session: SessionDep
+) -> UserProfile:
+    async with planning_lock:
+        session.refresh(user)
+        user.sqlmodel_update(data.model_dump(exclude_unset=True))
+        session.add(user)
+        session.commit()
+        session.refresh(user)
+        return user

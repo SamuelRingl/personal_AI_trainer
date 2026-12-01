@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.db import init_db
-from app.routers import chat, health, users
+from app.routers import chat, health, users, training
 
 
 @asynccontextmanager
@@ -23,5 +23,5 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for r in (health.router, users.router, chat.router):
+for r in (health.router, users.router, chat.router, training.router):
     app.include_router(r, prefix="/api")

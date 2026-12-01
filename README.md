@@ -1,5 +1,17 @@
 # personal_AI_trainer
-Personal AI Running Coach – Backend: [`backend/`](backend/README.md)
+Personal AI Running Coach – Backend: [`backend/`](backend/README.md) · Frontend: [`frontend/`](frontend/README.md)
+
+## Lokale Oberfläche
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Unter http://127.0.0.1:5173 die beschriftete Demo öffnen oder ein lokales Backend-Profil verbinden. Das vollständige Frontend umfasst Heute, Wochenplan, Laufprotokoll, Kraft-Demo, Coach, Verlauf und Profil.
+
+Umgesetzter Ablauf: Profil → Wochenplan → Lauf erfassen → automatische Neubewertung mit erklärten Änderungen. Kraftdaten bleiben vorerst browserlokal. Details und Grenzen stehen in der [Frontend-Dokumentation](frontend/README.md).
 
 ## Mit Docker starten
 
